@@ -1,0 +1,104 @@
+@use "/src/scss/basic/variables.scss" as *;
+@use "/src/scss/basic/mixins.scss" as *;
+
+.upper-menu {
+  padding-top: 24px;
+  height: 88px;
+  background-color: #fff;
+
+  &__wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__left-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 16px;
+  }
+
+  &__right-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 16px;
+    position: relative;
+    &::before {
+      content: "";
+      display: block;
+      width: 2px;
+      height: 32px;
+      background-color: $gray;
+      position: absolute;
+      border-radius: 4px;
+      left: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__burger {
+    background-image: url("/src/icons/buttons/burger_icon.svg");
+  }
+
+  &__phone {
+    display: none;
+    background-image: url("/src/icons/buttons/phone.svg");
+  }
+  &__msg {
+    display: none;
+    background-image: url("/src/icons/buttons/penis-svgrepo-com.svg");
+  }
+  &__person {
+    display: none;
+    background-image: url("/src/icons/buttons/person.svg");
+  }
+  &__tools {
+    background-image: url("/src/icons/buttons/tools.svg");
+  }
+  &__search {
+    background-image: url("/src/icons/buttons/search.svg");
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .upper-menu {
+    button {
+      display: block;
+    }
+
+    &__tools {
+      margin-left: 16px;
+    }
+
+    &__right-container {
+      &::before {
+        left: 166px;
+      }
+    }
+    &__left-container {
+      position: relative;
+      column-gap: 43px;
+      &::after {
+        content: "";
+        display: block;
+        width: 2px;
+        height: 32px;
+        background-color: $gray;
+        position: absolute;
+        border-radius: 4px;
+        left: 60px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1920px) {
+  .upper-menu {
+    display: none;
+  }
+}

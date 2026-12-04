@@ -1,0 +1,16 @@
+@use "/src/scss/basic/variables.scss" as *;
+
+.pink-round-block {
+  background-color: $pink;
+  background-position: center;
+  background-size: 45%;
+  background-repeat: no-repeat;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  &:active {
+    transform: scale(0.9);
+    transition: 0.1s;
+  }
+}

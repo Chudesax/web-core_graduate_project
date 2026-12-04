@@ -1,0 +1,9 @@
+@use "/src/scss/basic/variables.scss" as *;
+
+@mixin pink-round-arrows {
+  width: 40px;
+  height: 40px;
+  border: 2px solid $pink;
+  border-radius: 50%;
+  background: url("/src/icons/bottom_arrows.svg") center / cover no-repeat;
+}

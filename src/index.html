@@ -3,11 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выпускной проект</title>
+    <meta
+      name="description"
+      content="Вебсайт для сервиса по ремонту электроники CPS"
+    />
+    <meta name="keywords" content="айфон, ремонт, электроника, сервис, пайка" />
+    <meta name="author" content="Ivan Ilyin" />
+    <title>CPS ремонт электроники</title>
+    <link rel="icon" type="image/x-icon" href="/src/icons/favicon-32x32.png" />
   </head>
   <body>
-    <h1>Webpack работает</h1>
-    <img src="./icons/cps_nav_logo.png" alt="CPS" />
-    <img src="./img/brands/apple.svg" alt="Apple" />
+    <header class="upper-menu">
+      <div class="container">
+        <div class="upper-menu__wrapper">
+          <div class="upper-menu__left-container">
+            <button class="upper-menu__burger pink-round-block"></button>
+            <a href="#">
+              <img
+                src="/src/icons/cps_nav_logo.png"
+                alt="Непосредственно ЦПС английскими буквами"
+                class="upper-menu__main-logo"
+            /></a>
+          </div>
+
+          <div class="upper-menu__right-container">
+            <button class="upper-menu__phone pink-round-block"></button>
+            <button class="upper-menu__msg pink-round-block"></button>
+            <button class="upper-menu__person pink-round-block"></button>
+            <button class="upper-menu__tools pink-round-block"></button>
+            <button class="upper-menu__search pink-round-block"></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <script type="module" src="/src/js/index.js"></script>
   </body>
 </html>
