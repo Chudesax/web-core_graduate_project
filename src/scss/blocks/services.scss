@@ -1,0 +1,62 @@
+@use "/src/scss/basic/variables.scss" as *;
+
+.services {
+  padding-top: 24px;
+
+  &__title {
+    font-size: 28px;
+    line-height: 40px;
+    color: #1b1c21;
+    &::before {
+      content: "";
+      position: absolute;
+      display: block;
+      left: 0px;
+      top: 20px;
+      transform: translateY(-50%);
+      width: 4px;
+      height: 32px;
+      background-color: $teal;
+      border-top-right-radius: 16px;
+      border-bottom-right-radius: 16px;
+      @media screen and (min-width: 768px) {
+        left: -16px;
+      }
+    }
+  }
+  &__list {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    column-gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  &__item {
+    height: 42px;
+    white-space: nowrap;
+  }
+  &__item-button {
+    width: 100%;
+    height: 98%;
+    padding: 8px 10px;
+    color: #7e7e82;
+    word-spacing: nowrap;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    background-color: transparent;
+    &:hover,
+    &:focus {
+      background-color: $white;
+      outline: 2px solid $teal;
+      outline-offset: -2px;
+      border-radius: 6px;
+      &:active {
+        transform: scale(0.9);
+      }
+    }
+  }
+}
