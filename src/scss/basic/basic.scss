@@ -50,3 +50,14 @@ a {
     margin: 0 auto;
   }
 }
+
+.aside-main-wrapper {
+  max-width: 1440px;
+  margin-inline: auto;
+
+  @media screen and (min-width: 1920px) {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+  }
+}

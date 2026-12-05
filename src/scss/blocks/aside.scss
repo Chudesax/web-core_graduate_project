@@ -1,0 +1,176 @@
+@use "/src/scss/basic/variables.scss" as *;
+
+.side-menu {
+  padding: 18px 24px 32px;
+  position: sticky;
+  top: 0;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  row-gap: 32px;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: auto;
+  background: $white;
+  scrollbar-width: none;
+
+  @media screen and (min-width: 1920px) {
+    display: flex;
+  }
+
+  &__wrapper-top {
+    display: flex;
+    flex-direction: column;
+    row-gap: clamp(24px, 6vh, 46px);
+  }
+
+  &__header,
+  &__left-container {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__header {
+    justify-content: space-between;
+  }
+
+  &__close,
+  &__search,
+  &__phone,
+  &__msg,
+  &__person {
+    border: 0;
+    flex-shrink: 0;
+  }
+
+  &__close {
+    position: relative;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: $white;
+      transform: rotate(45deg);
+    }
+
+    &::after {
+      transform: rotate(-45deg);
+    }
+  }
+
+  &__search {
+    background-image: url("/src/icons/buttons/search.svg");
+  }
+
+  &__phone {
+    background-image: url("/src/icons/buttons/phone.svg");
+  }
+
+  &__msg {
+    background-image: url("/src/icons/buttons/penis-svgrepo-com.svg");
+  }
+
+  &__person {
+    background-image: url("/src/icons/buttons/person.svg");
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__buttons {
+    display: flex;
+    column-gap: 16px;
+  }
+
+  &__address {
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    row-gap: 12px;
+
+    color: $dark;
+    font-style: normal;
+  }
+
+  &__email {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+  }
+
+  &__phone-number {
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.6px;
+  }
+
+  &__lang {
+    display: flex;
+    column-gap: 7px;
+    padding-top: 40px;
+
+    button {
+      padding: 0;
+      border: none;
+      background-color: transparent;
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: -0.2px;
+      color: $dark;
+      cursor: pointer;
+
+      &:active {
+        color: #7e7e82;
+        transform: scale(1.1);
+        transition: transform 0.3s;
+      }
+    }
+  }
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    row-gap: clamp(16px, 3vh, 32px);
+  }
+
+  &__item {
+    &:hover::before,
+    &:focus-within::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 4px;
+      height: 32px;
+      border-radius: 0 20px 20px 0;
+      background-color: $teal;
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: 4px 8px;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    font-weight: 500;
+    color: $dark;
+
+    &:focus-visible,
+    &:active {
+      color: #7e7e82;
+    }
+  }
+}
