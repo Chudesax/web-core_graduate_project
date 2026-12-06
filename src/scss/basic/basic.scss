@@ -1,7 +1,7 @@
 @use "/src/scss/basic/variables.scss" as *;
 
 html {
-  font-family: "TTLakes", sans-serif;
+  font-family: "TT Lakes", Sans-serif;
   scroll-behavior: smooth;
 }
 
@@ -22,7 +22,6 @@ ol {
 
 body {
   min-height: 100vh;
-  background-color: #f8f8f8;
 }
 
 img {
@@ -35,6 +34,10 @@ a {
   text-decoration: none;
 }
 
+main {
+  background-color: #f8f8f8;
+}
+
 .container {
   width: 100%;
   padding: 0 16px;
@@ -44,8 +47,8 @@ a {
     padding: 0;
     margin: 0 auto;
   }
-  @media screen and (min-width: 1920px) {
-    max-width: 1440px;
+  @media screen and (min-width: 1440px) {
+    max-width: 1052px;
     padding: 0;
     margin: 0 auto;
   }
@@ -54,8 +57,9 @@ a {
 .aside-main-wrapper {
   max-width: 1440px;
   margin-inline: auto;
+  border-left: 1px dashed #eeeeeecb;
 
-  @media screen and (min-width: 1920px) {
+  @media screen and (min-width: 1440px) {
     display: grid;
     grid-template-columns: 320px minmax(0, 1fr);
     align-items: start;

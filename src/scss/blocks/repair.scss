@@ -1,0 +1,135 @@
+@use "/src/scss/basic/variables.scss" as *;
+
+.swiper {
+  padding-bottom: 40px;
+
+  &-pagination-bullet {
+    width: 12px;
+    height: 12px;
+    background-color: #dddddd;
+    @media screen and (min-width: 768px) {
+      display: none;
+    }
+    &-active {
+      background-color: #b5b6bc;
+      @media screen and (min-width: 768px) {
+        display: none;
+      }
+    }
+  }
+}
+
+.repair {
+  &__header {
+    margin-top: 24px;
+    height: 80px;
+    background: linear-gradient(to right, $gray, $white);
+    border-top: 1px solid $teal;
+    display: flex;
+    align-items: center;
+    @media screen and (min-width: 768px) {
+      height: 56px;
+    }
+  }
+
+  &__title {
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #7e7e82;
+    background-color: transparent;
+    font-weight: 400;
+  }
+
+  &__brands {
+    padding-top: 16px;
+    @media screen and (min-width: 768px) {
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 224px);
+      column-gap: 24px;
+      row-gap: 16px;
+    }
+    @media screen and (min-width: 1120px) {
+      grid-template-columns: repeat(4, 240px);
+      column-gap: 32px;
+    }
+  }
+
+  &__brand {
+    width: 240px;
+    height: 72px;
+    background: transparent;
+
+    &:active {
+      transform: scale(0.9);
+      transition: 0.1s;
+    }
+    @media screen and (min-width: 768px) {
+      width: 100%;
+      &:nth-last-child(-n + 5) {
+        display: none;
+      }
+    }
+    @media screen and (min-width: 1120px) {
+      &:nth-child(-n + 8) {
+        display: block;
+      }
+    }
+  }
+
+  &__brand-btn {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 16px;
+    background-color: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 6px;
+  }
+
+  &__enter {
+    border-radius: 50%;
+    border: 2px solid $pink;
+    background: url("/src/icons/dropdown.svg") center / 12px 12px no-repeat;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.show-more {
+  display: none;
+  @media screen and (min-width: 768px) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    column-gap: 9px;
+    background-color: transparent;
+    cursor: pointer;
+    &:active {
+      transform: scale(0.9);
+      transition: 0.1s;
+    }
+    &__icon {
+      width: 24px;
+      height: 24px;
+      background: url("/src/icons/bottom_arrows.svg") center / 8px 12px
+        no-repeat;
+      &--rotated {
+        transform: rotate(180deg);
+        transition: 0.2s;
+      }
+    }
+    &__text {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      color: #1b1c21;
+    }
+  }
+}
+
+.repair__brands--visible .repair__brand {
+  display: block;
+}
