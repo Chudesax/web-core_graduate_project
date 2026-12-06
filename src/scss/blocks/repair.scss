@@ -23,8 +23,8 @@
   &__header {
     margin-top: 24px;
     height: 80px;
-    background: linear-gradient(to right, $gray, $white);
-    border-top: 1px solid $teal;
+    background: linear-gradient(to right, $gradient, $white);
+    border-top: 1px solid $outline;
     display: flex;
     align-items: center;
     @media screen and (min-width: 768px) {
@@ -87,6 +87,7 @@
     background-color: #fff;
     border: 1px solid #eaeaea;
     border-radius: 6px;
+    cursor: pointer;
   }
 
   &__enter {

@@ -6,7 +6,7 @@ function toggleSwiper() {
   if (window.innerWidth < 768) {
     if (swiper) return;
 
-    swiper = new Swiper(".swiper", {
+    swiper = new Swiper(".repair__swiper", {
       slidesPerView: 1.2,
       loop: true,
       spaceBetween: 20,
@@ -29,7 +29,7 @@ function toggleSwiper() {
       },
 
       pagination: {
-        el: ".swiper-pagination",
+        el: ".repair__pagination",
         clickable: true,
       },
     });
@@ -46,9 +46,9 @@ function toggleSwiper() {
 toggleSwiper();
 window.addEventListener("resize", toggleSwiper);
 //кнопка
-const showMoreButton = document.querySelector(".show-more");
-const showMoreIcon = document.querySelector(".show-more__icon");
-const showMoreText = document.querySelector(".show-more__text");
+const showMoreButton = document.querySelector(".repair .show-more");
+const showMoreIcon = document.querySelector(".repair .show-more__icon");
+const showMoreText = document.querySelector(".repair .show-more__text");
 //карточки
 const brandsList = document.querySelector(".repair__brands");
 
