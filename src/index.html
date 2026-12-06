@@ -181,7 +181,7 @@
             <div class="container">
               <div class="about__wrapper">
                 <div class="about__text-n-button">
-                  <p class="about__text">
+                  <p id="about-text" class="about__text">
                     Мы являемся авторизованным сервисным центром по ремонту
                     техники Dell. Только у нас вы можете отремонтировать свой
                     ноутбук Dell с официальной гарантией производителя.
@@ -194,7 +194,14 @@
                     близким.
                   </p>
 
-                  <button class="about__read-more">Читать далее</button>
+                  <button
+                    type="button"
+                    class="about__read-more"
+                    aria-controls="about-text"
+                    aria-expanded="false"
+                  >
+                    Читать далее
+                  </button>
                 </div>
                 <div class="about__photo-box">
                   <img
