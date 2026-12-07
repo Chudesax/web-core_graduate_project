@@ -1,0 +1,80 @@
+@use "/src/scss/basic/variables.scss" as *;
+@use "/src/scss/basic/mixins.scss" as *;
+
+.prices {
+  &__header {
+    margin-top: 24px;
+    height: 80px;
+    background: linear-gradient(to right, $gradient, $white);
+    border-top: 1px solid $outline;
+    display: flex;
+    align-items: center;
+    @media screen and (min-width: 768px) {
+      height: 56px;
+    }
+  }
+
+  &__title {
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #7e7e82;
+    background-color: transparent;
+    font-weight: 400;
+  }
+
+  &__list {
+    margin-top: 16px;
+  }
+
+  &__card {
+    width: 260px;
+    height: 200px;
+    background-color: $white;
+    border: 1px solid #eaeaea;
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  &__services {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    span {
+      color: $title_gray;
+    }
+  }
+
+  &__price {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    span {
+      color: $title_gray;
+    }
+  }
+
+  &__bottom-box {
+    display: flex;
+    justify-content: space-between;
+    button {
+      @include pink-order-button;
+      align-self: end;
+    }
+  }
+
+  &__times {
+    display: flex;
+    flex-direction: column;
+    row-gap: 6px;
+    span {
+      color: $title_gray;
+    }
+  }
+}
+
+.prices__list--visible .prices__item {
+  display: block;
+}

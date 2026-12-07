@@ -7,3 +7,24 @@
   border-radius: 50%;
   background: url("/src/icons/dropdown.svg") center / 7px 12px no-repeat;
 }
+
+@mixin pink-order-button {
+  width: 119px;
+  height: 32px;
+  border-radius: 16px;
+  font-size: 12px;
+  line-height: 24px;
+  text-align: right;
+  letter-spacing: -0.15px;
+  text-transform: uppercase;
+  color: $white;
+  background-color: $pink;
+  background-image: url("/src/icons/right.svg");
+  background-position: right 16px bottom 10px;
+  background-repeat: no-repeat;
+  padding-left: 12px;
+  text-align-last: left;
+  &:active {
+    transform: scale(0.9);
+  }
+}
