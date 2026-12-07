@@ -2,6 +2,7 @@
 @use "/src/scss/basic/mixins.scss" as *;
 
 .prices {
+  padding-bottom: 50px;
   &__header {
     margin-top: 24px;
     height: 80px;
@@ -29,6 +30,8 @@
   &__card {
     width: 260px;
     height: 200px;
+    font-size: 14px;
+    font-weight: 400;
     background-color: $white;
     border: 1px solid #eaeaea;
     border-radius: 6px;
@@ -62,6 +65,7 @@
     button {
       @include pink-order-button;
       align-self: end;
+      cursor: pointer;
     }
   }
 
@@ -73,8 +77,86 @@
       color: $title_gray;
     }
   }
+  &__hidden-grid-layer {
+    display: none;
+  }
+  &__descr {
+    padding-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+    color: $dark;
+  }
+  &__get-order {
+    display: block;
+    padding-top: 16px;
+    font-size: 16px;
+    font-weight: 500;
+    color: $dark;
+    .icon {
+      width: 6px;
+      height: 11px;
+      vertical-align: middle;
+      margin-left: 8px;
+      display: inline-block;
+      background: url("/src/icons/pink-right.svg") center / cover no-repeat;
+    }
+  }
 }
 
 .prices__list--visible .prices__item {
   display: block;
+}
+
+@media screen and (min-width: 768px) {
+  .prices {
+    &__list {
+      margin-top: 80px;
+      width: 688px;
+      flex-direction: column;
+      align-items: space-between;
+      background-color: $white;
+      padding-inline: 16px;
+      border-radius: 16px;
+      @media screen and (min-width: 1440px) {
+        width: auto;
+      }
+    }
+    &__card {
+      width: 100%;
+      height: auto;
+      padding: 16px 0;
+      border-radius: 0;
+      border: none;
+      border-bottom: 1px solid $gray;
+      display: grid;
+      background-color: transparent;
+      grid-template-columns: 3fr 0.7fr 2fr;
+      > * {
+        position: relative;
+      }
+      span {
+        display: none;
+      }
+      &:first-child span {
+        display: block;
+        font-size: 16px;
+        transform: translateY(-45px);
+        position: absolute;
+        left: 0;
+        bottom: calc(100% - 10px);
+      }
+    }
+
+    &__price,
+    &__services {
+      justify-content: center;
+    }
+    &__bottom-box {
+      align-items: center;
+    }
+    &__descr {
+      width: 421px;
+    }
+  }
 }
