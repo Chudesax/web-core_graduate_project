@@ -2,21 +2,31 @@
 
 .side-menu {
   padding: 18px 24px 32px;
-  position: sticky;
+  position: fixed;
   top: 0;
-  display: none;
+  left: -100vw;
+  display: flex;
+  // display: none;
   flex-direction: column;
   justify-content: space-between;
   row-gap: 32px;
-  width: 100%;
-  height: 100vh;
+  width: 100vw;
+  // height: 100vh;
   height: 100dvh;
   overflow: auto;
   background: $white;
   scrollbar-width: none;
-
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 2;
+  &--active {
+    background-color: #fff;
+    transform: translateX(100%);
+    opacity: 1;
+  }
   @media screen and (min-width: 1440px) {
     display: flex;
+    position: sticky;
   }
 
   &__wrapper-top {
@@ -172,5 +182,11 @@
     &:active {
       color: #7e7e82;
     }
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .side-menu__close {
+    display: none;
   }
 }

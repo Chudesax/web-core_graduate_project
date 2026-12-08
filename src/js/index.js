@@ -4,3 +4,4 @@ import "./swiper__repair.js";
 import "./swiper__electronics.js";
 import "./swiper__prices.js";
 import "./about.js";
+import "./burger.js";
