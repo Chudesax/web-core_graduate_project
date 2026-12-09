@@ -21,9 +21,7 @@ function closeMenu() {
   sideMenu.classList.remove("side-menu--active");
   blur.style.display = "none";
   document.body.style.overflow = "";
-<<<<<<< HEAD
   console.log(`click`);
-=======
 }
 
 burgerClose.addEventListener("click", closeMenu);
@@ -37,5 +35,4 @@ document.addEventListener("keydown", (event) => {
     closeMenu();
     burgerOpen.focus();
   }
->>>>>>> 3d8b2d2 (бургер меню 768px)
 });
