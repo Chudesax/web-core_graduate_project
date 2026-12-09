@@ -36,6 +36,7 @@ a {
 
 main {
   background-color: #f8f8f8;
+  position: relative;
 }
 
 .container {
@@ -51,6 +52,18 @@ main {
     max-width: 1052px;
     padding: 0;
     margin: 0 auto;
+  }
+}
+
+.blur {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background-color: $gradient;
+  opacity: 0.8;
+  @media screen and (min-width: 1440px) {
+    display: none;
   }
 }
 
