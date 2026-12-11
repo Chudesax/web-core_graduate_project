@@ -48,6 +48,9 @@ console.log(ordercallsClose);
 const ordercalls = document.querySelector(".ordercalls");
 console.log(ordercalls);
 
+const upperMenuMsg = document.querySelector(".upper-menu__msg");
+console.log(upperMenuMsg);
+
 // закрыть бургер
 // открыть форму связи
 // заблокировать скролл
@@ -56,17 +59,29 @@ console.log(ordercalls);
 function openOrderCalls() {
   closeMenu();
   ordercalls.classList.add("ordercalls--active");
-  // blur.style.display = "block";
+  blur.style.display = "block";
   document.body.style.overflow = "";
   console.log(`click openOrderCalls`);
 }
 
 function closeOrderCalls() {
   ordercalls.classList.remove("ordercalls--active");
-  // blur.style.display = "none";
+  blur.style.display = "none";
   document.body.style.overflow = "";
   console.log(`click closeMenu`);
 }
 
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    ordercalls.classList.contains("ordercalls--active")
+  ) {
+    closeOrderCalls();
+  }
+});
+
 ordercallsOpen.addEventListener("click", openOrderCalls);
+upperMenuMsg.addEventListener("click", openOrderCalls);
 ordercallsClose.addEventListener("click", closeOrderCalls);
+
+blur.addEventListener("click", closeOrderCalls);
