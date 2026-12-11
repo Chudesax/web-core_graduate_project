@@ -21,7 +21,7 @@ function closeMenu() {
   sideMenu.classList.remove("side-menu--active");
   blur.style.display = "none";
   document.body.style.overflow = "";
-  console.log(`click`);
+  console.log(`click closeMenu`);
 }
 
 burgerClose.addEventListener("click", closeMenu);
@@ -36,3 +36,37 @@ document.addEventListener("keydown", (event) => {
     burgerOpen.focus();
   }
 });
+
+// ordercalls
+
+const ordercallsOpen = document.querySelector(".side-menu__msg");
+console.log(ordercallsOpen);
+
+const ordercallsClose = document.querySelector(".ordercalls__close");
+console.log(ordercallsClose);
+
+const ordercalls = document.querySelector(".ordercalls");
+console.log(ordercalls);
+
+// закрыть бургер
+// открыть форму связи
+// заблокировать скролл
+// активировать закрытие
+
+function openOrderCalls() {
+  closeMenu();
+  ordercalls.classList.add("ordercalls--active");
+  // blur.style.display = "block";
+  document.body.style.overflow = "";
+  console.log(`click openOrderCalls`);
+}
+
+function closeOrderCalls() {
+  ordercalls.classList.remove("ordercalls--active");
+  // blur.style.display = "none";
+  document.body.style.overflow = "";
+  console.log(`click closeMenu`);
+}
+
+ordercallsOpen.addEventListener("click", openOrderCalls);
+ordercallsClose.addEventListener("click", closeOrderCalls);
