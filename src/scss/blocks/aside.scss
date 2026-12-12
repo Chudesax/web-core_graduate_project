@@ -1,6 +1,7 @@
 @use "/src/scss/basic/variables.scss" as *;
 
 .side-menu {
+  display: none;
   padding: 18px 24px 32px;
   position: fixed;
   top: 0;
@@ -22,6 +23,7 @@
   z-index: 20;
   &--active {
     background-color: #fff;
+    display: block;
     // transform: translateX(100%);
     transform: translateX(0);
     opacity: 1;

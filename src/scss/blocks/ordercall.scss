@@ -4,6 +4,7 @@
 .ordercalls {
   padding-top: 24px;
   position: fixed;
+  display: none;
   top: 0;
   right: 0;
   width: 100%;
@@ -12,8 +13,8 @@
   padding-inline: auto;
   overflow: auto;
   scrollbar-width: none;
-
   &--active {
+    display: block;
     z-index: 20;
     transform: translateX(0);
     transition: 0.2s;
@@ -24,10 +25,15 @@
     padding-inline: 16px;
     width: 440px;
     box-shadow: -8px 0 20px rgba(0, 0, 0, 0.08);
+    &--active {
+      overflow: visible;
+    }
   }
   &__close {
     position: relative;
+
     @media screen and (min-width: 768px) {
+      display: block;
       position: absolute;
       left: -70px;
     }
