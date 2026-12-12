@@ -27,7 +27,7 @@ function closeMenu() {
 burgerClose.addEventListener("click", closeMenu);
 blur.addEventListener("click", closeMenu);
 
-document.addEventListener("keydown", (event) => {
+/* document.addEventListener("keydown", (event) => {
   if (
     event.key === "Escape" &&
     sideMenu.classList.contains("side-menu--active")
@@ -35,7 +35,7 @@ document.addEventListener("keydown", (event) => {
     closeMenu();
     burgerOpen.focus();
   }
-});
+}); */
 
 // ordercalls
 
@@ -58,9 +58,10 @@ console.log(upperMenuMsg);
 
 function openOrderCalls() {
   closeMenu();
+  closeFeedback();
   ordercalls.classList.add("ordercalls--active");
   blur.style.display = "block";
-  document.body.style.overflow = "";
+  document.body.style.overflow = "hidden";
   console.log(`click openOrderCalls`);
 }
 
@@ -71,17 +72,57 @@ function closeOrderCalls() {
   console.log(`click closeMenu`);
 }
 
-document.addEventListener("keydown", (event) => {
-  if (
-    event.key === "Escape" &&
-    ordercalls.classList.contains("ordercalls--active")
-  ) {
-    closeOrderCalls();
-  }
-});
-
 ordercallsOpen.addEventListener("click", openOrderCalls);
 upperMenuMsg.addEventListener("click", openOrderCalls);
 ordercallsClose.addEventListener("click", closeOrderCalls);
 
 blur.addEventListener("click", closeOrderCalls);
+
+//feedback
+
+const feedbackOpen = document.querySelector(".side-menu__phone");
+console.log(feedbackOpen);
+
+const feedbackUpperOpen = document.querySelector(".upper-menu__phone");
+console.log(feedbackUpperOpen);
+
+const feedbackClose = document.querySelector(".feedback__close");
+console.log(feedbackClose);
+
+const feedbackWindow = document.querySelector(".feedback");
+console.log(feedbackWindow);
+
+function openFeedback() {
+  closeMenu();
+  closeOrderCalls();
+  feedbackWindow.classList.add("feedback--active");
+  blur.style.display = "block";
+  document.body.style.overflow = "hidden";
+  console.log(`click openFeedback`);
+}
+
+function closeFeedback() {
+  feedbackWindow.classList.remove("feedback--active");
+  blur.style.display = "none";
+  document.body.style.overflow = "";
+  console.log(`click closeFeedback`);
+}
+
+feedbackOpen.addEventListener("click", openFeedback);
+feedbackUpperOpen.addEventListener("click", openFeedback);
+feedbackClose.addEventListener("click", closeFeedback);
+
+blur.addEventListener("click", closeFeedback);
+
+document.addEventListener("keydown", (event) => {
+  if (
+    event.key === "Escape" &&
+    (ordercalls.classList.contains("side-menu--active") ||
+      ordercalls.classList.contains("ordercalls--active") ||
+      feedbackWindow.classList.contains("feedback--active"))
+  ) {
+    closeOrderCalls();
+    closeFeedback();
+    closeMenu();
+  }
+});
